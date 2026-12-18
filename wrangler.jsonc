@@ -1,0 +1,14 @@
+{
+  "name": "agent-guardrails",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  // Run the watchdog every five minutes.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "agent-guardrails", "database_id": "<your-database-id>" }
+  ]
+  // Secrets, set with `wrangler secret put`:
+  //   APPROVAL_SECRET  signs human release approvals
+  //   WEBHOOK_SECRET   the secret configured in the GitHub webhook
+  //   PUSH_URL         optional, an https push endpoint such as ntfy
+}
